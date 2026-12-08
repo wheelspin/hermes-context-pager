@@ -1,0 +1,13 @@
+manifest_version: 2
+name: pagekeep
+version: 0.1.2
+description: "Checkpoints the turns context_paging pages out into the memory provider (e.g. holographic) or a 0600 file record. One pre_api_request hook; pager and provider bytes unchanged."
+kind: standalone
+author: thespeedracerx
+tags: [memory, paging, checkpoint]
+provides_hooks:
+  - pre_api_request
+  - on_session_reset
+config_schema:
+  write: {type: bool, default: true, description: "false = log-only ('pagekeep: would checkpoint turns a-b'), no provider call, no file."}
+  file_fallback: {type: bool, default: true, description: "Write a 0600 file record under $HERMES_HOME/pagekeep when no v2 provider serves the session."}

@@ -1,0 +1,14 @@
+manifest_version: 2
+name: context_paging
+version: 0.2.0
+description: "Context engine: pages old turns out of the request instead of compacting; recovery tools read the full history. Port of the idea in pi-context-paging."
+kind: standalone
+author: thespeedracerx
+tags: [context-engine, paging]
+config_schema:
+  window_tokens: {type: int, default: 64000, description: Cut when the request is over this many tokens.}
+  keep_tokens: {type: int, default: 40000, description: History tokens kept after a cut.}
+  notice_user_chars: {type: int, default: 6000, description: Total chars of copied user messages in the paging notice.}
+  notice_user_each: {type: int, default: 600, description: Chars per copied user message.}
+  notice_reply_turns: {type: int, default: 3, description: Final replies copied from the newest paged turns.}
+  notice_reply_each: {type: int, default: 800, description: Chars per copied reply.}

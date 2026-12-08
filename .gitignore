@@ -1,0 +1,6 @@
+.pager-state.json*
+.pager-state.lock
+pagekeep/*.md
+pagekeep/*.tmp
+__pycache__/
+*.pyc
